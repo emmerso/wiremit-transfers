@@ -23,7 +23,6 @@ services:
   api:
     build:
       context: .
-      network: host   # use the machine's own network to download packages
     env_file: .env
     environment:
       POSTGRES_HOST: db

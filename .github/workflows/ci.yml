@@ -34,3 +34,21 @@ jobs:
           python-version: "3.13"
       - run: pip install -r requirements.txt
       - run: python manage.py test
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cp .env.example .env
+      - run: docker compose up --build -d
+      - run: curl -f --retry 10 --retry-delay 3 --retry-all-errors http://localhost:8000/health
+      - run: docker compose run --rm api python manage.py test
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cp .env.example .env
+      - run: docker compose up --build -d
+      - run: curl -f --retry 10 --retry-delay 3 --retry-all-errors http://localhost:8000/health
+      - run: docker compose run --rm api python manage.py test
